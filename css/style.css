@@ -1,0 +1,25 @@
+:root{--bg:#f6f8fc;--card:#fff;--ink:#111827;--mut:#6b7280;--pri:#2563eb;--ok:#16a34a;--ko:#dc2626;--line:#e5e7eb}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.view{max-width:720px;margin:0 auto;padding:12px}
+.center{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:8px}
+header{display:flex;justify-content:space-between;align-items:center;padding:4px 0 8px}
+.tabs{display:flex;gap:8px;margin-bottom:10px}
+.tabs button{flex:1;padding:10px;border:1px solid var(--line);background:var(--card);border-radius:10px;font:inherit}
+.tabs button.active{background:var(--pri);color:#fff;border-color:var(--pri)}
+.btn{border:0;border-radius:12px;padding:12px 18px;font:inherit;background:var(--line);color:var(--ink);cursor:pointer}
+.btn.primary{background:var(--pri);color:#fff;font-weight:600}
+.btn.small{padding:6px 12px;font-size:14px}
+.card{background:var(--card);border-radius:14px;padding:14px;margin:10px 0;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.ggb{width:100%;overflow:hidden;border-radius:14px;background:var(--card);min-height:200px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:10px 0}
+.chip{min-width:44px;height:44px;border-radius:22px;border:2px solid var(--line);background:var(--card);font:inherit}
+.chip.on{border-color:var(--pri)}.chip.done{background:#dcfce7;color:var(--ok)}
+.msg{min-height:1.4em;font-weight:600}.msg.ok{color:var(--ok)}.msg.ko{color:var(--ko)}
+.muted{color:var(--mut)}.error{color:var(--ko)}
+label{display:block;margin:8px 0;font-size:14px;color:var(--mut)}
+input,textarea{width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;font:inherit;color:var(--ink)}
+fieldset{border:1px solid var(--line);border-radius:12px;margin:10px 0}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:6px;border-bottom:1px solid var(--line)}
+summary{font-weight:600;cursor:pointer}

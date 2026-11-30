@@ -1,1 +1,74 @@
-hola
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GeoGebra Mates</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#2563eb">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="GeoGebra Mates">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<section id="login-view" class="view center">
+  <img src="icons/icon-192.png" width="96" height="96" alt="">
+  <h1>GeoGebra Mates</h1>
+  <p>Resol els problemes amb GeoGebra.</p>
+  <button id="login" class="btn primary">Entra amb Google</button>
+  <p id="err" class="error"></p>
+</section>
+
+<section id="app" class="view" hidden>
+  <header>
+    <strong id="who"></strong>
+    <button id="logout" class="btn small">Surt</button>
+  </header>
+  <nav class="tabs">
+    <button data-tab="student" class="active">Problemes</button>
+    <button data-tab="admin" id="tab-admin" hidden>Admin</button>
+  </nav>
+
+  <main id="student">
+    <p id="empty" class="muted" hidden>L'administrador encara no ha configurat l'applet.</p>
+    <div id="ggb" class="ggb"></div>
+    <div id="chips" class="chips"></div>
+    <article class="card">
+      <h2 id="p-title"></h2>
+      <p id="p-text"></p>
+      <button id="check" class="btn primary">Comprova</button>
+      <p id="msg" class="msg"></p>
+    </article>
+  </main>
+
+  <main id="admin" hidden>
+    <details class="card" open>
+      <summary>Configuració de l'applet</summary>
+      <label>ID del material GeoGebra<input id="c-material" placeholder="p. ex. abcd1234"></label>
+      <label>Títol<input id="c-title"></label>
+      <div id="c-problems"></div>
+      <button id="c-add" class="btn small">+ Afegeix problema</button>
+      <button id="c-save" class="btn primary">Desa</button>
+      <p id="c-msg" class="msg"></p>
+    </details>
+    <details class="card" open>
+      <summary>Resultats per problema (grup)</summary>
+      <div id="r-group"></div>
+    </details>
+    <details class="card" open>
+      <summary>Resultats per alumne</summary>
+      <div id="r-users"></div>
+    </details>
+    <button id="r-reload" class="btn small">Actualitza resultats</button>
+  </main>
+</section>
+
+<script type="module" src="js/app.js"></script>
+<script src="https://www.geogebra.org/apps/deployggb.js"></script>
+<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('/sw.js'))</script>
+</body>
+</html>
